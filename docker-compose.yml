@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  usps-tracking-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MCP_SERVER_COMMAND=${MCP_SERVER_COMMAND}
+      - USPS_TRACKING_TOOL=${USPS_TRACKING_TOOL:-get_usps_tracking}
+    # Uncomment to mount .env file
+    # env_file:
+    #   - .env
+    restart: unless-stopped
